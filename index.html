@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DR&amp;AD × Pedro &amp; Álvaro — Propuesta de Sociedad Canadá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,500;1,9..144,200;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --white:    #FFFFFF;
+  --off:      #FAF5F2;
+  --cream:    #F5EDE8;
+  --border:   #EBDDD5;
+  --border2:  #D9C2B5;
+  --maple:    #B73529;
+  --maple2:   #8F2820;
+  --mid:      #C44141;
+  --warm:     #D97757;
+  --mist:     #ECCEC5;
+  --pale:     #FCF0EE;
+  --pale2:    #F4DAD2;
+  --ink:      #1A0F0C;
+  --dark:     #2E1A14;
+  --body:     #5E443D;
+  --muted:    #9C7E76;
+  --gold:     #B8863A;
+  --gold-bg:  #FBF5EB;
+  --gold-bd:  #E8D0A0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ───────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 3rem;
+}
+.nav-brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 300; font-size: 1rem;
+  color: var(--maple); letter-spacing: .02em;
+}
+.nav-brand em { font-style: italic; color: var(--warm); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: .73rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color .25s;
+}
+.nav-links a:hover { color: var(--maple); }
+.nav-btn {
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .6rem 1.6rem; border-radius: 100px;
+  background: var(--maple); color: #fff;
+  text-decoration: none; transition: background .25s;
+}
+.nav-btn:hover { background: var(--maple2); }
+
+/* ── REVEAL ────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+/* ── HERO ──────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 10rem 3rem 5.5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg-circle { position: absolute; border-radius: 50%; pointer-events: none; }
+.hbc1 {
+  width: 800px; height: 800px;
+  top: -200px; right: -150px;
+  background: radial-gradient(circle, rgba(217,119,87,.30) 0%, transparent 70%);
+  animation: breathe 12s ease-in-out infinite;
+}
+.hbc2 {
+  width: 500px; height: 500px;
+  bottom: -100px; left: -100px;
+  background: radial-gradient(circle, rgba(183,53,41,.18) 0%, transparent 70%);
+  animation: breathe 16s ease-in-out infinite reverse;
+}
+@keyframes breathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.18);} }
+
+.hero-label {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: .68rem; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--warm); margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp .8s .3s forwards;
+}
+.hero-label-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--warm);
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+
+.hero-h {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.2rem, 7vw, 7.5rem);
+  font-weight: 200; line-height: .95;
+  letter-spacing: -.02em; color: #fff;
+  opacity: 0; animation: fadeUp 1s .5s forwards;
+}
+.hero-h em { font-style: italic; color: var(--warm); }
+
+.hero-sub {
+  margin-top: 2.5rem;
+  font-size: 1.02rem; font-weight: 300;
+  line-height: 1.8; color: rgba(255,255,255,.55);
+  max-width: 620px;
+  opacity: 0; animation: fadeUp .9s .72s forwards;
+}
+
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  margin-top: 3.5rem;
+  opacity: 0; animation: fadeUp .9s .9s forwards;
+}
+.chip {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .55rem 1.1rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04);
+  font-size: .8rem; font-weight: 400;
+  color: rgba(255,255,255,.65);
+}
+.chip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warm); flex-shrink: 0; }
+
+.hero-stats {
+  display: flex; gap: 3.5rem; flex-wrap: wrap;
+  margin-top: 4rem; padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+  opacity: 0; animation: fadeUp 1s 1.1s forwards;
+}
+.hs-n {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem; font-weight: 200;
+  color: #fff; line-height: 1;
+}
+.hs-n em { color: var(--warm); font-style: normal; font-size: 1.5rem; }
+.hs-l {
+  font-size: .62rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.32); margin-top: .25rem;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;} }
+
+/* ── SECTION PARTS ─────────────────────────────── */
+.section { padding: 7rem 3rem; }
+.section.off { background: var(--off); }
+.section.pale { background: var(--pale); }
+.section.white { background: var(--white); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: .85rem;
+  font-size: .65rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--maple); margin-bottom: 1.1rem;
+}
+.eyebrow::before {
+  content: ''; display: block;
+  width: 24px; height: 2px;
+  background: var(--maple); border-radius: 2px;
+}
+
+.sh {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  font-weight: 200; line-height: 1.05;
+  letter-spacing: -.01em; color: var(--ink);
+}
+.sh em { font-style: italic; color: var(--maple); }
+
+/* ── LETTER ────────────────────────────────────── */
+.letter-box {
+  margin-top: 3.5rem;
+  padding: 3rem 3.5rem;
+  border-radius: 16px;
+  background: var(--pale);
+  border: 1.5px solid var(--mist);
+  position: relative;
+  overflow: hidden;
+}
+.letter-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 6px; height: 100%;
+  background: var(--maple);
+}
+.letter-greeting {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-style: italic; font-weight: 300;
+  color: var(--maple); margin-bottom: 1.3rem;
+}
+.letter-body {
+  font-size: 1.02rem; font-weight: 300;
+  line-height: 1.85; color: var(--body);
+}
+.letter-body p + p { margin-top: 1.2rem; }
+.letter-body strong { color: var(--ink); font-weight: 600; }
+.letter-body em { color: var(--maple); font-style: italic; }
+.letter-sig {
+  margin-top: 2rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--mist);
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem; font-weight: 300; font-style: italic;
+  color: var(--ink);
+}
+
+/* ── OPPORTUNITY CARDS ─────────────────────────── */
+.opp-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.opp-card {
+  padding: 2rem 2.2rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+}
+.opp-card.highlight {
+  background: var(--ink);
+  color: #fff;
+  border-color: transparent;
+}
+.opp-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem; font-weight: 200;
+  color: var(--maple); line-height: 1;
+  margin-bottom: .8rem;
+}
+.opp-card.highlight .opp-num { color: var(--warm); }
+.opp-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem; font-weight: 400;
+  color: var(--ink); margin-bottom: .7rem;
+  line-height: 1.3;
+}
+.opp-card.highlight .opp-title { color: #fff; }
+.opp-desc {
+  font-size: .9rem; font-weight: 300;
+  line-height: 1.7; color: var(--body);
+}
+.opp-card.highlight .opp-desc { color: rgba(255,255,255,.65); }
+.opp-desc strong { color: var(--ink); font-weight: 600; }
+.opp-card.highlight .opp-desc strong { color: #fff; }
+
+/* ── ROLE CARDS ────────────────────────────────── */
+.role-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 3.5rem;
+}
+.role-card {
+  border-radius: 14px; overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+}
+.role-card.pedro { border-color: var(--mist); }
+.role-card.team { border-color: var(--border); }
+.role-head {
+  padding: 1.8rem 2rem 1.4rem;
+  border-bottom: 1.5px solid var(--border);
+}
+.role-card.pedro .role-head { background: var(--pale); border-bottom-color: var(--mist); }
+.role-card.team .role-head { background: var(--off); border-bottom-color: var(--border); }
+.role-flag {
+  display: inline-block;
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: .3rem .8rem; border-radius: 100px;
+  margin-bottom: .8rem;
+}
+.role-card.pedro .role-flag { background: var(--maple); color: #fff; }
+.role-card.team .role-flag { background: var(--ink); color: #fff; }
+.role-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem; font-weight: 300; color: var(--ink);
+  margin-bottom: .25rem;
+}
+.role-name em { color: var(--maple); font-style: italic; }
+.role-tagline {
+  font-size: .8rem; font-weight: 500;
+  color: var(--muted); letter-spacing: .04em;
+}
+.role-body { padding: 1.6rem 2rem 2rem; }
+.role-section-label {
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--maple);
+  margin-bottom: .55rem;
+  margin-top: 1.2rem;
+}
+.role-section-label:first-child { margin-top: 0; }
+.role-list { list-style: none; padding: 0; margin-bottom: .4rem; }
+.role-list li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: .42rem;
+  font-size: .87rem; font-weight: 300;
+  line-height: 1.6; color: var(--body);
+}
+.role-list li::before {
+  content: '·'; position: absolute; left: 0; top: -2px;
+  color: var(--maple); font-weight: 700; font-size: 1.2rem;
+}
+.role-list li strong { color: var(--ink); font-weight: 600; }
+
+/* ── ECONOMICS / MATH BOX ──────────────────────── */
+.math-box {
+  margin-top: 3rem;
+  padding: 3rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--pale) 0%, var(--white) 70%);
+  border: 1.5px solid var(--mist);
+  position: relative; overflow: hidden;
+}
+.math-tag {
+  display: inline-block;
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  padding: .35rem 1rem; border-radius: 100px;
+  background: var(--maple); color: #fff;
+  margin-bottom: 1rem;
+}
+.math-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem; font-weight: 300;
+  line-height: 1.25; color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.math-title em { color: var(--maple); font-style: italic; }
+.math-flow {
+  display: flex; flex-direction: column;
+  gap: .8rem;
+  margin-top: 1.5rem;
+}
+.math-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.4rem;
+  background: var(--white);
+  border-radius: 10px;
+  border: 1.5px solid var(--mist);
+  font-size: .92rem; font-weight: 300;
+  color: var(--body);
+}
+.math-row.highlight {
+  background: var(--maple);
+  border-color: var(--maple);
+  color: #fff;
+}
+.math-row .lbl { font-weight: 400; }
+.math-row .val {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem; font-weight: 300;
+  color: var(--ink);
+}
+.math-row.highlight .val { color: #fff; }
+.math-row .val em { color: var(--maple); font-style: normal; }
+.math-row.highlight .val em { color: var(--warm); font-style: normal; }
+
+/* ── SCALE TABLE ───────────────────────────────── */
+.tbl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 300;
+  color: var(--ink); margin: 3.5rem 0 1rem;
+}
+table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+th {
+  text-align: left; padding: .8rem 1.1rem;
+  background: var(--maple); color: rgba(255,255,255,.85);
+  font-size: .62rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+td {
+  padding: .85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--body); font-weight: 300;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--off); }
+.tg { color: var(--maple); font-weight: 600; }
+.total-row td {
+  background: var(--pale2) !important;
+  color: var(--maple); font-weight: 600;
+  font-size: .9rem;
+}
+
+/* ── RULES BLOCK ───────────────────────────────── */
+.rules-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 3rem;
+}
+.rules-card {
+  padding: 2rem 2.2rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+}
+.rules-card.yes { border-color: var(--mist); background: var(--pale); }
+.rules-card.no { border-color: var(--gold-bd); background: var(--gold-bg); }
+.rc-tag {
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.rules-card.yes .rc-tag { color: var(--maple); }
+.rules-card.no .rc-tag { color: var(--gold); }
+.rc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem; font-weight: 300;
+  color: var(--ink); margin-bottom: 1.1rem;
+}
+.rc-list { list-style: none; padding: 0; }
+.rc-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: .7rem;
+  font-size: .9rem; font-weight: 300;
+  line-height: 1.6; color: var(--body);
+}
+.rc-list li strong { color: var(--ink); font-weight: 600; }
+.rules-card.yes .rc-list li::before {
+  content: '✓'; position: absolute; left: 0;
+  color: var(--maple); font-weight: 700; font-size: .85rem;
+}
+.rules-card.no .rc-list li::before {
+  content: '✗'; position: absolute; left: 0;
+  color: var(--gold); font-weight: 700; font-size: .85rem;
+}
+
+/* ── ICP TARGETS ───────────────────────────────── */
+.icp-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1rem; margin-top: 3rem;
+}
+.icp-tile {
+  padding: 1.6rem 1.7rem;
+  background: var(--white);
+  border-radius: 10px;
+  border: 1.5px solid var(--mist);
+  transition: all .25s;
+}
+.icp-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(183,53,41,.08); }
+.icp-tile-tag {
+  font-size: .58rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--maple); margin-bottom: .5rem;
+}
+.icp-tile-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 400; color: var(--ink);
+  margin-bottom: .5rem;
+}
+.icp-tile-desc {
+  font-size: .82rem; font-weight: 300;
+  line-height: 1.55; color: var(--body);
+}
+
+/* ── CLOSING / FAMILIA ─────────────────────────── */
+.familia-box {
+  margin-top: 3.5rem;
+  padding: 3rem 3.5rem;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  position: relative; overflow: hidden;
+}
+.familia-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(217,119,87,.25), transparent 60%);
+}
+.familia-tag {
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--warm); margin-bottom: 1rem;
+  position: relative; z-index: 1;
+}
+.familia-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-style: italic; font-weight: 300;
+  line-height: 1.55; color: #fff;
+  position: relative; z-index: 1;
+  max-width: 720px;
+}
+.familia-quote em { color: var(--warm); font-style: normal; font-weight: 500; }
+
+/* ── CTA ───────────────────────────────────────── */
+.cta {
+  background: var(--maple);
+  padding: 8rem 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 120%, rgba(0,0,0,.25), transparent 60%);
+}
+.cta-ey {
+  font-size: .68rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--mist); margin-bottom: 1.3rem;
+  position: relative; z-index: 1;
+}
+.cta-h {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 200; line-height: .95;
+  letter-spacing: -.02em; color: #fff;
+  margin-bottom: 1.3rem;
+  position: relative; z-index: 1;
+}
+.cta-h em { font-style: italic; color: var(--mist); }
+.cta-sub {
+  font-size: 1rem; font-weight: 300;
+  color: rgba(255,255,255,.65);
+  max-width: 540px; margin: 0 auto 3.5rem;
+  line-height: 1.8; position: relative; z-index: 1;
+}
+.cta-people {
+  display: flex; justify-content: center; gap: 4rem;
+  margin-bottom: 3rem; position: relative; z-index: 1; flex-wrap: wrap;
+}
+.cp-role {
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mist); margin-bottom: .35rem;
+}
+.cp-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem; font-weight: 300; color: #fff;
+  margin-bottom: .2rem;
+}
+.cp-num { font-size: .88rem; color: rgba(255,255,255,.5); }
+.cta-btns {
+  display: flex; justify-content: center;
+  gap: 1rem; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.cta-btn {
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 1rem 2.4rem; border-radius: 8px;
+  text-decoration: none; transition: all .25s;
+}
+.cta-btn.p { background: #fff; color: var(--maple); }
+.cta-btn.p:hover { background: var(--cream); }
+.cta-btn.o { border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.65); }
+.cta-btn.o:hover { border-color: rgba(255,255,255,.6); color: #fff; }
+.cta-foot {
+  margin-top: 4rem; padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: .72rem; color: rgba(255,255,255,.3);
+  position: relative; z-index: 1;
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media(max-width:960px){
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .nav-btn { padding: .5rem 1.2rem; font-size: .68rem; }
+  .nav-brand { font-size: .9rem; }
+
+  .section { padding: 4.5rem 1.25rem; }
+  .sh { font-size: clamp(1.9rem, 6.5vw, 2.5rem); line-height: 1.1; }
+
+  /* HERO */
+  .hero { padding: 7rem 1.25rem 3.5rem; min-height: auto; }
+  .hero-h { font-size: clamp(2.6rem, 11vw, 4.2rem); line-height: 1; }
+  .hero-sub { font-size: .95rem; margin-top: 1.8rem; line-height: 1.7; }
+  .hero-label { font-size: .6rem; margin-bottom: 1.5rem; letter-spacing: .14em; }
+  .hero-chips { gap: .5rem; margin-top: 2.5rem; }
+  .chip { font-size: .72rem; padding: .45rem .9rem; }
+  .hero-stats { gap: 1.8rem 2.2rem; margin-top: 3rem; padding-top: 2.2rem; }
+  .hs-n { font-size: 1.9rem; }
+  .hs-n em { font-size: 1.2rem; }
+  .hs-l { font-size: .56rem; }
+
+  /* HERO BG CIRCLES — shrink so they don't overflow */
+  .hbc1 { width: 500px; height: 500px; top: -150px; right: -200px; }
+  .hbc2 { width: 360px; height: 360px; bottom: -80px; left: -150px; }
+
+  /* HEADINGS */
+  .eyebrow { font-size: .58rem; letter-spacing: .15em; margin-bottom: .9rem; }
+  .eyebrow::before { width: 18px; }
+
+  /* LETTER */
+  .letter-box { padding: 1.8rem 1.5rem; margin-top: 2.5rem; }
+  .letter-greeting { font-size: 1.2rem; margin-bottom: 1rem; }
+  .letter-body { font-size: .92rem; line-height: 1.75; }
+  .letter-body p + p { margin-top: 1rem; }
+  .letter-sig { font-size: .95rem; margin-top: 1.5rem; padding-top: 1.2rem; }
+
+  /* GRIDS — collapse to single column */
+  .opp-grid, .role-grid, .rules-grid, .icp-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2.5rem; }
+
+  /* OPP CARDS */
+  .opp-card { padding: 1.5rem 1.6rem; }
+  .opp-num { font-size: 2rem; margin-bottom: .6rem; }
+  .opp-title { font-size: 1.1rem; }
+  .opp-desc { font-size: .85rem; }
+
+  /* ROLE CARDS */
+  .role-head { padding: 1.4rem 1.4rem 1.1rem; }
+  .role-name { font-size: 1.4rem; }
+  .role-tagline { font-size: .72rem; }
+  .role-flag { font-size: .55rem; padding: .25rem .7rem; }
+  .role-body { padding: 1.3rem 1.4rem 1.5rem; }
+  .role-section-label { font-size: .56rem; margin-bottom: .45rem; margin-top: 1rem; }
+  .role-list li { font-size: .82rem; padding-left: .9rem; margin-bottom: .4rem; }
+
+  /* MATH BOX — stack the rows neatly */
+  .math-box { padding: 1.8rem 1.5rem; margin-top: 2rem; }
+  .math-tag { font-size: .55rem; padding: .3rem .8rem; }
+  .math-title { font-size: 1.3rem; margin-bottom: 1.1rem; }
+  .math-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: .9rem 1rem;
+    gap: .4rem;
+  }
+  .math-row .lbl { font-size: .85rem; line-height: 1.55; }
+  .math-row .val { font-size: 1.1rem; }
+
+  /* TABLE — make it horizontally scrollable on tight screens */
+  .tbl-title { font-size: 1.2rem; margin: 2.5rem 0 .8rem; }
+  table { font-size: .78rem; display: block; overflow-x: auto; white-space: nowrap; }
+  th, td { padding: .65rem .85rem; }
+
+  /* RULES CARDS */
+  .rules-card { padding: 1.5rem 1.5rem; }
+  .rc-title { font-size: 1.1rem; margin-bottom: .9rem; }
+  .rc-list li { font-size: .85rem; padding-left: 1.4rem; margin-bottom: .55rem; }
+
+  /* ICP TILES */
+  .icp-tile { padding: 1.3rem 1.4rem; }
+  .icp-tile-title { font-size: 1.05rem; }
+  .icp-tile-desc { font-size: .8rem; }
+
+  /* FAMILIA / CLOSING BOX */
+  .familia-box { padding: 1.8rem 1.5rem; }
+  .familia-quote { font-size: 1.15rem; line-height: 1.55; }
+  .familia-tag { font-size: .55rem; margin-bottom: .8rem; }
+
+  /* CTA */
+  .cta { padding: 4.5rem 1.25rem; }
+  .cta-ey { font-size: .6rem; letter-spacing: .15em; margin-bottom: 1rem; }
+  .cta-h { font-size: clamp(2rem, 9vw, 3.2rem); }
+  .cta-sub { font-size: .9rem; margin-bottom: 2.5rem; line-height: 1.7; padding: 0 .5rem; }
+  .cta-people { gap: 2rem; margin-bottom: 2.2rem; }
+  .cp-name { font-size: 1.15rem; }
+  .cp-num { font-size: .82rem; }
+  .cta-btns { gap: .7rem; flex-direction: column; align-items: stretch; padding: 0 1rem; }
+  .cta-btn { padding: .95rem 1.5rem; font-size: .68rem; }
+  .cta-foot { font-size: .65rem; margin-top: 2.5rem; padding-top: 1.5rem; line-height: 1.6; }
+}
+
+/* Extra-small phones (<= 380px) */
+@media(max-width:380px){
+  .section { padding: 4rem 1rem; }
+  .hero { padding: 6.5rem 1rem 3rem; }
+  .hero-h { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .hero-stats { gap: 1.4rem 1.8rem; }
+  .hs-n { font-size: 1.7rem; }
+  .letter-box, .familia-box, .math-box { padding: 1.5rem 1.2rem; }
+  .opp-card, .rules-card, .icp-tile { padding: 1.3rem 1.2rem; }
+  .role-head, .role-body { padding-left: 1.2rem; padding-right: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">DR&amp;<em>AD</em> · Canadá</div>
+  <ul class="nav-links">
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#oportunidad">Oportunidad</a></li>
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#economia">Estructura</a></li>
+    <li><a href="#reglas">Reglas</a></li>
+  </ul>
+  <a href="#cta" class="nav-btn">Conversemos</a>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-circle hbc1"></div>
+  <div class="hero-bg-circle hbc2"></div>
+
+  <div class="hero-label">
+    <div class="hero-label-dot"></div>
+    Para Álvaro y Pedro · Sociedad de Representación · Canadá
+  </div>
+
+  <h1 class="hero-h">
+    Pedro y Álvaro<br>abren las puertas.<br><em>DR&amp;AD cierra los tratos.</em>
+  </h1>
+
+  <p class="hero-sub">Propuesta de sociedad de representación para el mercado canadiense. Pedro aporta años de experiencia en TekSavvy con acceso directo al ICP que se busca. Álvaro aporta red propia, criterio de negocio y experiencia en ventas. En lugar de construir presencia desde cero, se activa lo que ya existe. Estructura basada en comisión sobre cada contrato cerrado.</p>
+
+  <div class="hero-chips">
+    <div class="chip"><div class="chip-dot"></div>Sociedad Canadá · LongFi (Jose)</div>
+    <div class="chip"><div class="chip-dot"></div>Comisión sobre Tratos Cerrados</div>
+    <div class="chip"><div class="chip-dot"></div>Sin Retención · Sin Compromiso Mensual</div>
+    <div class="chip"><div class="chip-dot"></div>De por Vida del Contrato</div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hs-n">2</div>
+      <div class="hs-l">representantes en Canadá</div>
+    </div>
+    <div>
+      <div class="hs-n">0<em>$</em></div>
+      <div class="hs-l">retención mensual</div>
+    </div>
+    <div>
+      <div class="hs-n">∞</div>
+      <div class="hs-l">de por vida del contrato</div>
+    </div>
+    <div>
+      <div class="hs-n">1</div>
+      <div class="hs-l">sola contraparte: DR&amp;AD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CARTA
+════════════════════════════════════════════ -->
+<section class="section off" id="carta">
+  <div class="eyebrow reveal">00 — La Carta</div>
+  <h2 class="sh reveal">Lo que quiero proponerles<br><em>en una hoja.</em></h2>
+
+  <div class="letter-box reveal">
+    <div class="letter-greeting">Álvaro, Pedro,</div>
+    <div class="letter-body">
+      <p>Esta propuesta formaliza por escrito la conversación que tenemos en mesa: traerlos a ambos como representantes de DR&amp;AD en el mercado canadiense, dentro de la sociedad comercial que ya tenemos cerrada con LongFi Solutions.</p>
+      <p>Alberto y yo (DR&amp;AD) somos partner of record de <strong>LongFi Solutions</strong>, empresa de Estados Unidos que comercializa un producto de conectividad para venues — restaurantes, hoteles, gimnasios, salones, centros comerciales y venues de entretenimiento. El producto <strong>aprovecha la infraestructura de conectividad que el venue ya tiene instalada</strong>: no requiere instalación nueva, no genera disrupción operativa, no implica CapEx para el operador. LongFi cobra al operador del venue mensualmente. Es ingreso recurrente, con cero rotación de clientes hasta la fecha.</p>
+      <p>Nuestro acuerdo con LongFi cubre comisión sobre cada cliente nuevo que llevamos, pagada como porcentaje del ingreso bruto del carrier, de por vida del contrato. <strong>La estructura económica está cerrada con LongFi y se mantiene confidencial entre DR&amp;AD y la principal.</strong></p>
+      <p>El desafío estratégico: <strong>Canadá representa el mercado de mayor potencial sin competencia directa</strong>, pero el ICP — operadores multi-unidad de restaurantes, hospitalidad, gimnasios, retail — es difícil de alcanzar sin acceso de red previo. Pedro lleva años en TekSavvy y conoce a esos operadores directamente. Álvaro aporta red propia, criterio comercial y experiencia probada en ventas. <em>Esa combinación es la diferencia entre meses de prospección en frío y una llamada directa que se convierte en negocio.</em></p>
+      <p>Por eso esta propuesta los posiciona como <strong>representantes oficiales de DR&amp;AD en Canadá</strong>. Aportan acceso a red y apertura de puertas. DR&amp;AD maneja calificación, cierre, contratación, facturación y la relación con LongFi. <strong>La comisión específica se define una vez que tengamos toda la estructura solidificada</strong>, pero la lógica es la misma: pago sobre cada contrato que se cierre gracias a su gestión, de por vida del contrato, sin retención mensual ni compromiso de tiempo.</p>
+      <p>Lo que sigue detalla la oportunidad, los roles, las reglas de atribución, el perfil de cliente que se busca, y los próximos pasos.</p>
+    </div>
+    <div class="letter-sig">— Daniel Rúa Botero · DR&amp;AD</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     OPORTUNIDAD
+════════════════════════════════════════════ -->
+<section class="section white" id="oportunidad">
+  <div class="eyebrow reveal">01 — La Oportunidad</div>
+  <h2 class="sh reveal">Qué es LongFi<br><em>y por qué Canadá importa tanto.</em></h2>
+
+  <div style="margin-top:2.5rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.8;color:var(--body);" class="reveal">
+    <strong style="color:var(--ink);">LongFi Solutions</strong> es una empresa de telecom basada en Estados Unidos. Su producto permite a los venues monetizar la infraestructura de conectividad que ya tienen instalada — sin necesidad de equipos nuevos, sin instalaciones, sin obras. El operador del venue empieza a recibir ingreso mensual del carrier, y LongFi se queda con una parte. Es un modelo simple, ya probado, con cero rotación hasta el momento.
+  </div>
+
+  <div class="opp-grid">
+    <div class="opp-card reveal">
+      <div class="opp-num">01</div>
+      <div class="opp-title">Producto sin instalación.</div>
+      <div class="opp-desc">LongFi <strong>aprovecha el hardware que el venue ya tiene</strong>. Cero instalaciones nuevas, cero disrupción operativa, cero CapEx para el operador. <em>Esa es la objeción más grande resuelta antes de la primera llamada.</em></div>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-num">02</div>
+      <div class="opp-title">Ingreso recurrente mensual.</div>
+      <div class="opp-desc">Cada venue genera entre <strong>$500 y $2,700 USD mensuales en bruto</strong>, dependiendo del tamaño y tipo. El modelo es de comisión recurrente <strong>de por vida del contrato</strong> — mientras el cliente sigue pagando, la comisión sigue llegando.</div>
+    </div>
+    <div class="opp-card highlight reveal">
+      <div class="opp-num">03</div>
+      <div class="opp-title">Canadá está abierto.</div>
+      <div class="opp-desc">El modelo de LongFi <strong>no tiene competencia directa en Canadá todavía</strong>. El mercado canadiense de telecom es notoriamente caro y mal servido. Restaurantes, hoteles, gimnasios — todos pagan tarifas premium por conectividad que no les sirve. <em>Es campo abierto.</em></div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;font-size:.92rem;font-weight:300;line-height:1.75;color:var(--body);max-width:780px;" class="reveal">
+    Nuestro acuerdo con LongFi está estructurado para premiar especialmente los tratos de portafolio — operadores con múltiples ubicaciones, donde una sola decisión despliega en 20, 40 o 100 sucursales. <strong style="color:var(--ink);">Por eso priorizamos contactos con redes grandes desde el principio.</strong> Un solo "sí" en un grupo hotelero o una cadena de restaurantes vale infinitamente más que veinte venues individuales.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ROLES
+════════════════════════════════════════════ -->
+<section class="section off" id="roles">
+  <div class="eyebrow reveal">02 — Los Roles</div>
+  <h2 class="sh reveal">Quién hace qué.<br><em>Cero ambigüedad.</em></h2>
+
+  <div style="margin-top:2.5rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.8;color:var(--body);" class="reveal">
+    Esta sociedad funciona porque cada parte trae algo distinto. Pedro y Álvaro traen la red — años de relaciones con operadores en Canadá que nosotros no podríamos construir desde cero. Alberto y yo traemos el cierre, la estructura de la venta, el contenido que precalienta al prospecto, y la relación directa con Jose y LongFi. <strong style="color:var(--ink);">Nadie compite con nadie. Cada uno hace lo que mejor sabe hacer.</strong>
+  </div>
+
+  <div class="role-grid">
+
+    <!-- PEDRO + ALVARO -->
+    <div class="role-card pedro reveal">
+      <div class="role-head">
+        <span class="role-flag">🇨🇦 Representantes Canadá</span>
+        <div class="role-name">Pedro <em>&amp;</em> Álvaro</div>
+        <div class="role-tagline">Acceso a Red · Apertura de Puertas · Calor de Llamada</div>
+      </div>
+      <div class="role-body">
+        <div class="role-section-label">Lo que ustedes aportan</div>
+        <ul class="role-list">
+          <li><strong>Pedro · Años en TekSavvy</strong> — relaciones reales con operadores de hospitalidad, retail y entretenimiento en Canadá</li>
+          <li><strong>Álvaro · Red propia + criterio de negocio</strong> — décadas leyendo gente y cerrando conversaciones que se necesitan cerrar</li>
+          <li><strong>Acceso directo al ICP</strong> — gerentes, dueños, decision-makers en cadenas multi-unidad</li>
+          <li><strong>Credibilidad de industria</strong> — Pedro habla el idioma del operador canadiense, no el de un vendedor externo</li>
+          <li><strong>Dos vendedores naturales</strong> — más allá de la red, ambos venden. Eso multiplica todo</li>
+        </ul>
+
+        <div class="role-section-label">Qué se les pide hacer</div>
+        <ul class="role-list">
+          <li>Identificar contactos dentro de sus redes que encajen con el ICP de LongFi</li>
+          <li>Hacer las introducciones cálidas — llamada, mensaje, presentación en persona</li>
+          <li>Participar en las primeras conversaciones cuando ayude a generar confianza</li>
+          <li><strong>Nada más.</strong> El cierre, los contratos, la facturación — todo eso lo manejamos Alberto y yo</li>
+        </ul>
+
+        <div class="role-section-label">Qué NO tienen que hacer</div>
+        <ul class="role-list">
+          <li>No tienen que cerrar tratos · nosotros cerramos</li>
+          <li>No tienen que hacer cold outreach · su valor es la red caliente que ya tienen</li>
+          <li>No tienen que manejar contratos, facturación, o el cliente post-venta · todo eso es DR&amp;AD</li>
+          <li>No tienen compromiso de tiempo o resultados — <em>si aparece una oportunidad, la trabajamos juntos</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DR&AD -->
+    <div class="role-card team reveal">
+      <div class="role-head">
+        <span class="role-flag">DR&amp;AD · El Equipo de Cierre</span>
+        <div class="role-name">Daniel <em>&amp;</em> Alberto</div>
+        <div class="role-tagline">Estrategia · Contenido · Cierre · Relación con LongFi</div>
+      </div>
+      <div class="role-body">
+        <div class="role-section-label">Lo que nosotros aportamos</div>
+        <ul class="role-list">
+          <li><strong>Alberto · 15 años en finanzas</strong> — Morgan Stanley y Charles Schwab. Maneja la estructura comercial y la relación con Jose</li>
+          <li><strong>Daniel · Producción y estrategia de contenido</strong> — 7 años como dueño de restaurante, ahora cineasta y estratega</li>
+          <li><strong>Contenido omnipresente</strong> — 12 a 18 piezas mensuales en LinkedIn, YouTube, Instagram, TikTok, Facebook, que precalientan al prospecto antes de la primera llamada</li>
+          <li><strong>Relación directa con LongFi</strong> — somos el "partner of record", lo que significa que ustedes nunca tienen que negociar con Jose</li>
+        </ul>
+
+        <div class="role-section-label">Qué hacemos por cada lead que ustedes traen</div>
+        <ul class="role-list">
+          <li>Calificamos el lead · verificamos que es net-new (no estaba ya en el pipeline de LongFi)</li>
+          <li>Manejamos las conversaciones técnicas y comerciales con el venue</li>
+          <li>Cerramos el contrato con LongFi como "partner of record"</li>
+          <li>Hacemos seguimiento de pago, atribución, y reporte mensual transparente</li>
+          <li><strong>Les pagamos su comisión acordada directamente, todos los meses, mientras el contrato siga activo</strong></li>
+        </ul>
+
+        <div class="role-section-label">La relación con Jose</div>
+        <ul class="role-list">
+          <li>Toda la facturación pasa por DR&amp;AD — Jose nos paga, nosotros les pagamos a ustedes</li>
+          <li>Ustedes no tienen que conocer a Jose, hablar con LongFi, ni manejar nada con ellos</li>
+          <li><strong>Esto les simplifica la vida</strong> — solo tienen una cara con quién tratar: nosotros</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ESTRUCTURA COMERCIAL
+════════════════════════════════════════════ -->
+<section class="section white" id="economia">
+  <div class="eyebrow reveal">03 — Estructura Comercial</div>
+  <h2 class="sh reveal">Lógica de compensación.<br><em>Detalle final por definir.</em></h2>
+
+  <div style="margin-top:2.5rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.8;color:var(--body);" class="reveal">
+    La estructura económica específica se define una vez que tengamos toda la sociedad solidificada, después de validar volumen esperado, calidad de pipeline, y alineación de incentivos entre las partes. <strong style="color:var(--ink);">La intención de esta propuesta es dejar clara la lógica</strong> — no las cifras finales.
+  </div>
+
+  <div class="math-box reveal">
+    <span class="math-tag">Principios de la Estructura</span>
+    <div class="math-title">Cuatro principios que rigen<br><em>cómo se calcula la comisión.</em></div>
+
+    <div class="math-flow">
+      <div class="math-row">
+        <div class="lbl"><strong style="color:var(--ink);">01 · Comisión recurrente</strong> — sobre cada contrato cerrado, mes a mes, mientras el cliente siga pagando</div>
+      </div>
+      <div class="math-row">
+        <div class="lbl"><strong style="color:var(--ink);">02 · De por vida del contrato</strong> — sin fecha de corte, sin claw-back, sin "ventana de atribución" de meses</div>
+      </div>
+      <div class="math-row">
+        <div class="lbl"><strong style="color:var(--ink);">03 · Una sola contraparte</strong> — DR&amp;AD paga directamente a la sociedad Pedro + Álvaro. Ustedes manejan el reparto interno entre los dos como prefieran</div>
+      </div>
+      <div class="math-row highlight">
+        <div class="lbl"><strong>04 · Solo sobre tratos que ustedes traen</strong> — pago únicamente sobre contratos donde la sociedad Pedro + Álvaro fue el primer punto de contacto. Reglas de atribución detalladas en la siguiente sección.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.8rem;padding:1.2rem 1.5rem;background:var(--white);border-radius:10px;border:1.5px dashed var(--mist);font-size:.88rem;font-weight:300;line-height:1.7;color:var(--body);">
+      <strong style="color:var(--ink);">Sobre la cifra final:</strong> la comisión específica se acuerda una vez que estén alineadas las expectativas de ambas partes sobre alcance, dedicación esperada y proyecciones realistas de pipeline. <em style="color:var(--maple);font-style:italic;">Esa conversación es el siguiente paso, no este documento.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     REGLAS
+════════════════════════════════════════════ -->
+<section class="section off" id="reglas">
+  <div class="eyebrow reveal">04 — Las Reglas</div>
+  <h2 class="sh reveal">Qué cuenta como suyo.<br><em>Qué no.</em></h2>
+
+  <div style="margin-top:2.5rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.8;color:var(--body);" class="reveal">
+    Para que esto funcione largo plazo, la atribución tiene que ser limpia desde el día uno. Si entran a ayudar, queremos que sea sobre tratos donde ustedes <strong style="color:var(--ink);">realmente abrieron la puerta</strong> — no sobre tratos que ya estaban en marcha. Esto los protege tanto como nos protege a nosotros.
+  </div>
+
+  <div class="rules-grid">
+
+    <div class="rules-card yes reveal">
+      <div class="rc-tag">Cuenta como suyo</div>
+      <div class="rc-title">Tratos donde ustedes realmente trajeron el contacto.</div>
+      <ul class="rc-list">
+        <li>Pedro o Álvaro hicieron la <strong>introducción directa</strong> al decision-maker</li>
+        <li>El contacto vino de la red personal de Pedro o de Álvaro</li>
+        <li>El primer punto de contacto entre el venue y LongFi pasó <strong>a través de ustedes</strong></li>
+        <li>Ustedes participaron en al menos una conversación inicial</li>
+        <li>El trato no estaba ya en el pipeline de LongFi ni de DR&amp;AD antes de que ustedes lo trajeran</li>
+      </ul>
+    </div>
+
+    <div class="rules-card no reveal">
+      <div class="rc-tag">No cuenta</div>
+      <div class="rc-title">Tratos que ya estaban en movimiento.</div>
+      <ul class="rc-list">
+        <li>LongFi o Jose llegaron primero al cliente, por su propia cuenta</li>
+        <li>DR&amp;AD (Daniel o Alberto) ya tenía el lead en el pipeline antes</li>
+        <li>Otro partner o representante ya estaba en negociaciones con ese venue</li>
+        <li>El contacto vino por otro canal (contenido, LinkedIn nuestro, email outreach)</li>
+        <li><em>No hay rencor en esto</em> — simplemente no era suyo desde el inicio</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div style="margin-top:2.5rem;padding:2rem 2.4rem;background:var(--white);border-radius:12px;border:1.5px solid var(--mist);" class="reveal">
+    <div style="font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--maple);margin-bottom:.8rem;">Cómo funciona la atribución</div>
+    <div style="font-size:.95rem;font-weight:300;line-height:1.75;color:var(--body);">Cada lead que ustedes traigan queda <strong style="color:var(--ink);">registrado con fecha y hora en un dashboard transparente</strong>. Antes de avanzar con cualquier trato, verificamos que sea net-new (que no esté ya en otro lugar del pipeline). Si lo es, queda marcado como suyo y todas las comisiones futuras de ese contrato les corresponden. <strong style="color:var(--ink);">Si no lo es, se los avisamos de inmediato</strong> — sin sorpresas, sin pelea después. Esa transparencia es lo que mantiene la sociedad sana.</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ICP — Qué Buscar
+════════════════════════════════════════════ -->
+<section class="section white" id="icp">
+  <div class="eyebrow reveal">05 — Qué buscar</div>
+  <h2 class="sh reveal">El cliente perfecto.<br><em>Para saber a dónde apuntar.</em></h2>
+
+  <div style="margin-top:2.5rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.8;color:var(--body);" class="reveal">
+    Estos son los tipos de venues y operadores que valen la pena perseguir. Las redes que Pedro tiene de TekSavvy ya cubren la mayoría de estas categorías. La clave es priorizar <strong style="color:var(--ink);">operadores multi-unidad o de portafolio</strong> — porque un solo "sí" puede desplegar en 20, 40 o 100 ubicaciones a la vez.
+  </div>
+
+  <div class="icp-grid">
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Prioridad Alta</div>
+      <div class="icp-tile-title">Grupos de Restaurantes</div>
+      <div class="icp-tile-desc">Cadenas multi-ubicación, franquicias, grupos hospitalarios. Una decisión = N venues. Ya hay casos de éxito en EE.UU. (NOLA, French Quarter).</div>
+    </div>
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Prioridad Alta</div>
+      <div class="icp-tile-title">Hoteles &amp; Hospitalidad</div>
+      <div class="icp-tile-desc">Grupos hoteleros boutique, lounges, members clubs. Quebec y Ontario tienen mucha densidad y la conectividad es un punto de dolor real.</div>
+    </div>
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Prioridad Alta</div>
+      <div class="icp-tile-title">Gimnasios &amp; Fitness</div>
+      <div class="icp-tile-desc">Operadores multi-locación de gimnasios, estudios boutique, franquicias fitness. La experiencia del miembro depende de la conectividad.</div>
+    </div>
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Buen Fit</div>
+      <div class="icp-tile-title">Centros Comerciales &amp; Retail</div>
+      <div class="icp-tile-desc">Propietarios de portafolio, gerentes de activos. Operadores con múltiples ubicaciones donde una sola decisión despliega en toda la red.</div>
+    </div>
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Buen Fit</div>
+      <div class="icp-tile-title">Venues de Entretenimiento</div>
+      <div class="icp-tile-desc">Grupos de nightlife, venues de eventos, salas de concierto. La conectividad confiable es el corazón del negocio.</div>
+    </div>
+
+    <div class="icp-tile reveal">
+      <div class="icp-tile-tag">Buen Fit</div>
+      <div class="icp-tile-title">Festivales &amp; Eventos</div>
+      <div class="icp-tile-desc">Operadores de eventos multi-día, organizadores. Problemas de conectividad de alta densidad que se repiten cada año.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CIERRE ESTRATÉGICO
+════════════════════════════════════════════ -->
+<section class="section off">
+  <div class="eyebrow reveal">06 — Lo Más Importante</div>
+  <h2 class="sh reveal">No es contratación.<br><em>Es sociedad de representación.</em></h2>
+
+  <div class="familia-box reveal">
+    <div class="familia-tag">Para que quede claro</div>
+    <div class="familia-quote">
+      Esta no es una contratación. <em>Es una sociedad de representación basada en resultados.</em> Cada contrato cerrado a través de su gestión genera ingreso pasivo recurrente — sin compromiso de tiempo, sin retención mensual, sin riesgo de capital. <em>Es la estructura adecuada para representantes con red propia consolidada</em> — bajo riesgo, alta autonomía, alineación clara de incentivos.
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;max-width:780px;font-size:1rem;font-weight:300;line-height:1.85;color:var(--body);" class="reveal">
+    <p style="margin-bottom:1.2rem;">El modelo está diseñado para premiar especialmente los tratos de portafolio. Un contrato bien gestionado con un grupo hotelero de 30 ubicaciones, una cadena de restaurantes, o un operador de centros comerciales puede generar comisión recurrente sostenida durante años, sin necesidad de re-trabajar ese trato. <strong style="color:var(--ink);">Esa es la lógica del modelo</strong> — el trabajo de apertura se hace una vez, y la comisión sigue llegando mes a mes mientras el cliente pague.</p>
+    <p>Y si una oportunidad no avanza, no hay costo hundido para ustedes. <strong style="color:var(--ink);">Sin contrato, sin obligación, sin riesgo.</strong> Solo upside sobre lo que efectivamente se cierre.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA
+════════════════════════════════════════════ -->
+<section class="cta" id="cta">
+  <div class="cta-ey">Próximos Pasos</div>
+  <h2 class="cta-h">Reunión de<br><em>alineación.</em></h2>
+  <p class="cta-sub">Próximo paso: reunión presencial entre las partes para revisar la propuesta, definir la estructura de compensación final, y acordar arranque operativo. Una vez alineados, podemos comenzar a trabajar la primera lista de contactos prioritarios en la misma sesión.</p>
+
+  <div class="cta-people">
+    <div>
+      <div class="cp-role">DR&amp;AD · Estrategia y Cierre</div>
+      <div class="cp-name">Daniel Rúa</div>
+      <div class="cp-num">+1 438 630 7806</div>
+    </div>
+  </div>
+
+  <div class="cta-btns">
+    <a href="https://wa.me/14386307806?text=Hola%20Daniel%2C%20revisamos%20la%20propuesta%20de%20representaci%C3%B3n%20Canad%C3%A1" class="cta-btn p">WhatsApp Daniel</a>
+  </div>
+
+  <div class="cta-foot">
+    DR&amp;AD · Propuesta de Sociedad de Representación · Mercado Canadiense · Confidencial
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('on'), i * 85);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
